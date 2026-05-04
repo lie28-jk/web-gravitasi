@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Gravitasi Simulator EXTREME</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <!-- 🔹 PANEL KONTROL -->
+  <div class="panel">
+
+    <h2>🌌 Gravitasi Lab</h2>
+
+    <!-- SLIDER -->
+    <label>Massa Planet (kg)</label>
+    <input type="range" id="m1" min="50" max="500" value="200">
+
+    <label>Massa Benda (kg)</label>
+    <input type="range" id="m2" min="1" max="100" value="20">
+
+    <label>Jarak (m)</label>
+    <input type="range" id="r" min="100" max="400" value="200">
+
+    <!-- MODE BUTTON -->
+    <button onclick="toggleOrbit()">🌍 Mode Orbit</button>
+    <button onclick="freeFallMode()">🌠 Free Fall</button>
+    <button onclick="blackHoleMode()">🌀 Black Hole</button>
+
+    <!-- SIMULATION CONTROL -->
+    <button onclick="toggleRun()">⏯ Play / Pause</button>
+    <button onclick="resetSim()">🔄 Reset</button>
+
+    <!-- OUTPUT -->
+    <div class="output" id="output"></div>
+
+    <!-- 📊 MODE SISWA -->
+    <h3>🎮 Mode Siswa</h3>
+
+    <button onclick="recordData()">📥 Ambil Data</button>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>m1</th>
+          <th>m2</th>
+          <th>r</th>
+          <th>F</th>
+        </tr>
+      </thead>
+      <tbody id="dataBody"></tbody>
+    </table>
+
+    <!-- KESIMPULAN -->
+    <textarea id="kesimpulan" placeholder="Tulis kesimpulan di sini..."></textarea>
+
+  </div>
+
+  <!-- 🔹 CANVAS -->
+  <canvas id="canvas"></canvas>
+
+  <!-- 🔹 GRAFIK -->
+  <div class="graph-panel">
+    <h3>📊 Grafik F vs r</h3>
+    <canvas id="chartCanvas"></canvas>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
